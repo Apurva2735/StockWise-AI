@@ -24,7 +24,8 @@ from analytics.calculations import (
     calculate_annualized_volatility,
     calculate_maximum_drawdown,
     calculate_moving_averages,
-    calculate_exponential_moving_averages
+    calculate_exponential_moving_averages,
+    calculate_rsi
 )
 
 
@@ -399,6 +400,8 @@ if stocks:
                 historical_data
             )
 
+            historical_data = calculate_rsi(historical_data)
+
             # Calculate Stock Volatility
             volatility = calculate_stock_volatility(historical_data)
 
@@ -460,6 +463,28 @@ if stocks:
             ]
 
             st.line_chart(ema_chart)
+
+            st.subheader("Relative Strength Index (RSI)")
+
+            st.line_chart(
+                historical_data.set_index("Date")["RSI"]
+            )
+
+            latest_rsi = historical_data["RSI"].dropna().iloc[-1]
+
+            st.metric(
+                label="Latest RSI (14)",
+                value=f"{latest_rsi:.2f}"
+            )
+
+            if latest_rsi >= 70:
+                st.warning("RSI indicates the Overbought zone.")
+
+            elif latest_rsi <= 30:
+                st.info("RSI indicates the Oversold zone.")
+
+            else:
+                st.success("RSI is in the neutral zone.")
 
             # Daily Returns Chart
             st.subheader("Daily Returns (%)")

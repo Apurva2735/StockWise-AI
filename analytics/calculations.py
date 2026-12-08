@@ -195,3 +195,53 @@ def calculate_exponential_moving_averages(historical_data):
     )
 
     return historical_data
+
+def calculate_rsi(historical_data, period=14):
+    if historical_data.empty:
+        raise ValueError("Historical data is empty")
+
+    if period <= 0:
+        raise ValueError("Period must be greater than zero")
+
+    historical_data = historical_data.copy()
+
+    price_changes = historical_data["Close"].diff()
+
+    gains = price_changes.clip(lower=0)
+    losses = -price_changes.clip(upper=0)
+
+    avg_gain = gains.rolling(window=period).mean()
+    avg_loss = losses.rolling(window=period).mean()
+
+    rsi_values = [float("nan")] * len(historical_data)
+
+    for i in range(period, len(historical_data)):
+
+        if i == period:
+            current_gain = avg_gain.iloc[i]
+            current_loss = avg_loss.iloc[i]
+
+        else:
+            current_gain = (
+                previous_gain * (period - 1) + gains.iloc[i]
+            ) / period
+
+            current_loss = (
+                previous_loss * (period - 1) + losses.iloc[i]
+            ) / period
+
+        previous_gain = current_gain
+        previous_loss = current_loss
+
+        if current_loss == 0:
+            rsi = 100.0 if current_gain > 0 else 50.0
+
+        else:
+            rs = current_gain / current_loss
+            rsi = 100 - (100 / (1 + rs))
+
+        rsi_values[i] = round(rsi, 2)
+
+    historical_data["RSI"] = rsi_values
+
+    return historical_data
