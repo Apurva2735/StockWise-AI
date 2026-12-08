@@ -59,3 +59,4 @@ def get_historical_stock_data(symbol, period="1mo"):
     return history[
         ["Date", "Open", "High", "Low", "Close", "Volume"]
     ]
+

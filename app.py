@@ -18,8 +18,10 @@ from analytics.calculations import (
     calculate_average_purchase_price,
     calculate_current_value,
     calculate_profit_loss,
-    calculate_profit_loss_percentage
+    calculate_profit_loss_percentage,
+    calculate_daily_returns
 )
+
 
 from data_services.market_data import (
     get_latest_stock_price,
@@ -352,8 +354,8 @@ if market_errors:
             st.warning(error)
 
 
- 
-            
+
+
 st.subheader("📊 Historical Stock Data")
 
 stocks = get_all_stocks()
@@ -370,11 +372,20 @@ if stocks:
     )
 
     if st.button("Get Historical Data"):
+
         try:
             historical_data = get_historical_stock_data(
                 selected_symbol,
                 selected_period
             )
+
+            # Calculate Daily Returns
+            historical_data = calculate_daily_returns(
+                historical_data
+            )
+
+            # Display Historical Data
+            st.subheader("Historical Stock Prices")
 
             st.dataframe(
                 historical_data,
@@ -382,8 +393,18 @@ if stocks:
                 hide_index=True
             )
 
+            # Closing Price Chart
+            st.subheader("Closing Price Chart")
+
             st.line_chart(
                 historical_data.set_index("Date")["Close"]
+            )
+
+            # Daily Returns Chart
+            st.subheader("Daily Returns (%)")
+
+            st.line_chart(
+                historical_data.set_index("Date")["Daily Return (%)"]
             )
 
         except (ValueError, OSError) as error:
@@ -391,3 +412,4 @@ if stocks:
 
 else:
     st.info("Please add stocks to view historical data.")
+    

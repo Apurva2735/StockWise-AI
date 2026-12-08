@@ -77,3 +77,18 @@ def calculate_profit_loss_percentage(profit_loss, investment):
 
     return round((profit_loss / investment) * 100, 2)
 
+def calculate_daily_returns(historical_data):
+    if historical_data.empty:
+        raise ValueError("Historical data is empty")
+
+    historical_data = historical_data.copy()
+
+    historical_data["Daily Return (%)"] = (
+        historical_data["Close"].pct_change() * 100
+    )
+
+    historical_data["Daily Return (%)"] = (
+        historical_data["Daily Return (%)"].round(2)
+    )
+
+    return historical_data
