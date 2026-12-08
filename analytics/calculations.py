@@ -149,3 +149,25 @@ def calculate_maximum_drawdown(historical_data):
     maximum_drawdown = drawdowns.min()
 
     return round(float(maximum_drawdown), 2)
+
+def calculate_moving_averages(historical_data):
+    if historical_data.empty:
+        raise ValueError("Historical data is empty")
+
+    historical_data = historical_data.copy()
+
+    historical_data["SMA 20"] = (
+        historical_data["Close"]
+        .rolling(window=20)
+        .mean()
+        .round(2)
+    )
+
+    historical_data["SMA 50"] = (
+        historical_data["Close"]
+        .rolling(window=50)
+        .mean()
+        .round(2)
+    )
+
+    return historical_data

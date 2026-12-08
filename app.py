@@ -22,7 +22,8 @@ from analytics.calculations import (
     calculate_daily_returns,
     calculate_stock_volatility,
     calculate_annualized_volatility,
-    calculate_maximum_drawdown
+    calculate_maximum_drawdown,
+    calculate_moving_averages
 )
 
 
@@ -387,6 +388,11 @@ if stocks:
                 historical_data
             )
 
+            # Calculate Moving Averages
+            historical_data = calculate_moving_averages(
+                historical_data
+            )
+
             # Calculate Stock Volatility
             volatility = calculate_stock_volatility(historical_data)
 
@@ -429,6 +435,16 @@ if stocks:
 
             st.line_chart(
                 historical_data.set_index("Date")["Close"]
+            )
+
+            st.subheader("Moving Average Analysis")
+
+            moving_average_chart = historical_data.set_index("Date")[
+                ["Close", "SMA 20", "SMA 50"]
+            ]
+
+            st.line_chart(
+                moving_average_chart
             )
 
             # Daily Returns Chart
