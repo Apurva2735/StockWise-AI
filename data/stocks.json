@@ -1,0 +1,14 @@
+[
+    {
+        "symbol": "TCS",
+        "company_name": "Tata Consultancy Services",
+        "quantity": 5,
+        "purchase_price": 3200
+    },
+    {
+        "symbol": "INFY",
+        "company_name": "Infosys",
+        "quantity": 8,
+        "purchase_price": 1800
+    }
+]
