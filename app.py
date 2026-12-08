@@ -21,7 +21,8 @@ from analytics.calculations import (
     calculate_profit_loss_percentage,
     calculate_daily_returns,
     calculate_stock_volatility,
-    calculate_annualized_volatility
+    calculate_annualized_volatility,
+    calculate_maximum_drawdown
 )
 
 
@@ -402,6 +403,16 @@ if stocks:
             st.metric(
                 label="Annualized Volatility",
                 value=f"{annualized_volatility}%"
+            )
+
+            # Calculate Maximum Drawdown
+            maximum_drawdown = calculate_maximum_drawdown(
+                historical_data
+            )
+
+            st.metric(
+                label="Maximum Drawdown",
+                value=f"{maximum_drawdown}%"
             )
 
             # Display Historical Data

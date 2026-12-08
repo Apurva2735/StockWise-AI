@@ -124,3 +124,28 @@ def calculate_annualized_volatility(historical_data):
     )
 
     return round(float(annualized_volatility), 2)
+
+def calculate_maximum_drawdown(historical_data):
+    if historical_data.empty:
+        raise ValueError("Historical data is empty")
+
+    closing_prices = historical_data["Close"].dropna()
+
+    if closing_prices.empty:
+        raise ValueError("Closing prices are unavailable")
+
+    if (closing_prices <= 0).any():
+        raise ValueError("Closing prices must be positive")
+
+    # Calculate running highest price
+    running_peak = closing_prices.cummax()
+
+    # Calculate drawdown percentage
+    drawdowns = (
+        (closing_prices - running_peak) / running_peak
+    ) * 100
+
+    # Find maximum drawdown
+    maximum_drawdown = drawdowns.min()
+
+    return round(float(maximum_drawdown), 2)
