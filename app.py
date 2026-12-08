@@ -29,7 +29,8 @@ from analytics.calculations import (
     calculate_macd,
     calculate_bollinger_bands,
     calculate_atr,
-    get_trend_interpretation
+    get_trend_interpretation,
+    calculate_stock_performance_comparison
 )
 
 
@@ -456,6 +457,8 @@ if stocks:
 
             historical_data = calculate_atr(historical_data)
 
+        
+
             # Technical Trend Interpretation
 
             st.subheader("📈 Technical Trend Interpretation")
@@ -746,4 +749,93 @@ if stocks:
 
 else:
     st.info("Please add stocks to view historical data.")
-    
+
+st.divider()
+
+st.subheader("📊 Stock Performance Comparison")
+
+stocks = get_all_stocks()
+
+if len(stocks) >= 2:
+
+    stock_symbols = [
+        stock["symbol"] for stock in stocks
+    ]
+
+    selected_symbols = st.multiselect(
+        "Select Stocks to Compare",
+        stock_symbols,
+        default=stock_symbols[:2]
+    )
+
+    selected_period = st.selectbox(
+        "Select Comparison Period",
+        ["1mo", "3mo", "6mo", "1y", "5y"],
+        key="comparison_period"
+    )
+
+    if st.button("Compare Stock Performance"):
+
+        if len(selected_symbols) < 2:
+            st.warning("Please select at least 2 stocks.")
+
+        else:
+            import pandas as pd
+
+            all_stock_data = []
+
+            for symbol in selected_symbols:
+                try:
+                    historical_data = get_historical_stock_data(
+                        symbol,
+                        selected_period
+                    )
+
+                    historical_data["Symbol"] = symbol
+
+                    all_stock_data.append(historical_data)
+
+                except (ValueError, OSError) as error:
+                    st.warning(f"{symbol}: {error}")
+
+            if len(all_stock_data) >= 2:
+
+                combined_data = pd.concat(
+                    all_stock_data,
+                    ignore_index=True
+                )
+
+                try:
+                    comparison_data = (
+                        calculate_stock_performance_comparison(
+                            combined_data
+                        )
+                    )
+
+                    st.write("### Performance Comparison (%)")
+
+                    st.line_chart(comparison_data)
+
+                    st.write("### Performance Summary")
+
+                    latest_performance = (
+                        comparison_data.ffill().iloc[-1]
+                    )
+
+                    st.dataframe(
+                        latest_performance.rename(
+                            "Total Return (%)"
+                        ).to_frame(),
+                        use_container_width=True
+                    )
+
+                except (ValueError, IndexError) as error:
+                    st.error(str(error))
+
+            else:
+                st.warning(
+                    "Not enough stock data available for comparison."
+                )
+
+else:
+    st.info("Please add at least 2 stocks to compare performance.")    

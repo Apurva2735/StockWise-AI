@@ -432,3 +432,29 @@ def get_trend_interpretation(historical_data):
         "macd_trend": "Bullish" if macd_trend else "Bearish",
         "rsi_trend": "Positive" if rsi_trend else "Weak"
     }
+
+def calculate_stock_performance_comparison(stock_data):
+    if stock_data.empty:
+        raise ValueError("Stock data is empty")
+
+    required_columns = ["Date", "Symbol", "Close"]
+
+    for column in required_columns:
+        if column not in stock_data.columns:
+            raise ValueError(f"{column} column is missing")
+
+    # Convert rows into columns for each stock
+    close_prices = stock_data.pivot(
+        index="Date",
+        columns="Symbol",
+        values="Close"
+    )
+
+    # Calculate percentage performance from the first available close
+    performance = close_prices.apply(
+        lambda prices: (
+            (prices / prices.dropna().iloc[0] - 1) * 100
+        )
+    )
+
+    return performance.round(2)
