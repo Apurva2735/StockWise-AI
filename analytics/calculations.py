@@ -171,3 +171,27 @@ def calculate_moving_averages(historical_data):
     )
 
     return historical_data
+
+def calculate_exponential_moving_averages(historical_data):
+    if historical_data.empty:
+        raise ValueError("Historical data is empty")
+
+    historical_data = historical_data.copy()
+
+    # EMA 12
+    historical_data["EMA 12"] = (
+        historical_data["Close"]
+        .ewm(span=12, adjust=False)
+        .mean()
+        .round(2)
+    )
+
+    # EMA 26
+    historical_data["EMA 26"] = (
+        historical_data["Close"]
+        .ewm(span=26, adjust=False)
+        .mean()
+        .round(2)
+    )
+
+    return historical_data

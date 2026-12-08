@@ -23,7 +23,8 @@ from analytics.calculations import (
     calculate_stock_volatility,
     calculate_annualized_volatility,
     calculate_maximum_drawdown,
-    calculate_moving_averages
+    calculate_moving_averages,
+    calculate_exponential_moving_averages
 )
 
 
@@ -393,6 +394,11 @@ if stocks:
                 historical_data
             )
 
+            # Calculate Exponential Moving Averages  
+            historical_data = calculate_exponential_moving_averages(
+                historical_data
+            )
+
             # Calculate Stock Volatility
             volatility = calculate_stock_volatility(historical_data)
 
@@ -446,6 +452,14 @@ if stocks:
             st.line_chart(
                 moving_average_chart
             )
+
+            st.subheader("Exponential Moving Average (EMA)")
+
+            ema_chart = historical_data.set_index("Date")[
+                ["Close", "EMA 12", "EMA 26"]
+            ]
+
+            st.line_chart(ema_chart)
 
             # Daily Returns Chart
             st.subheader("Daily Returns (%)")
