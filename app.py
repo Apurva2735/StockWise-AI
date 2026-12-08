@@ -439,6 +439,138 @@ if stocks:
                 historical_data
             )
 
+            historical_data = calculate_daily_returns(historical_data)
+
+            historical_data = calculate_moving_averages(historical_data)
+
+            historical_data = calculate_exponential_moving_averages(
+                historical_data
+            )
+
+            historical_data = calculate_rsi(historical_data)
+
+            historical_data = calculate_macd(historical_data)
+
+            historical_data = calculate_bollinger_bands(historical_data)
+
+            historical_data = calculate_atr(historical_data)
+
+            st.subheader("📊 Technical Indicators Summary")
+
+
+                # Get latest available value safely
+            def get_latest_value(column):
+                    values = historical_data[column].dropna()
+
+                    if values.empty:
+                        return None
+
+                    return float(values.iloc[-1])
+
+
+                # Get indicator values
+            latest_close = get_latest_value("Close")
+
+            latest_rsi = get_latest_value("RSI")
+
+            latest_macd = get_latest_value("MACD")
+
+            latest_signal = get_latest_value("Signal Line")
+
+            latest_sma20 = get_latest_value("SMA 20")
+
+            latest_sma50 = get_latest_value("SMA 50")
+
+            latest_ema12 = get_latest_value("EMA 12")
+
+            latest_ema26 = get_latest_value("EMA 26")
+
+            latest_atr = get_latest_value("ATR")
+
+            latest_bb_upper = get_latest_value("BB Upper")
+
+            latest_bb_lower = get_latest_value("BB Lower")
+
+
+            # Row 1
+            col1, col2, col3 = st.columns(3)
+
+            col1.metric(
+                    "Latest Close",
+                    f"₹{latest_close:.2f}" if latest_close is not None else "N/A"
+                )
+
+            col2.metric(
+                    "RSI (14)",
+                    f"{latest_rsi:.2f}" if latest_rsi is not None else "N/A"
+                )
+
+            col3.metric(
+                    "ATR (14)",
+                    f"₹{latest_atr:.2f}" if latest_atr is not None else "N/A"
+                )
+
+
+            # Row 2
+            col1, col2, col3 = st.columns(3)
+
+            col1.metric(
+                    "MACD",
+                    f"{latest_macd:.2f}" if latest_macd is not None else "N/A"
+                )
+
+            col2.metric(
+                    "Signal Line",
+                    f"{latest_signal:.2f}" if latest_signal is not None else "N/A"
+                )
+
+            col3.metric(
+                    "SMA 20",
+                    f"₹{latest_sma20:.2f}" if latest_sma20 is not None else "N/A"
+                )
+
+
+                # Row 3
+            col1, col2, col3 = st.columns(3)
+
+            col1.metric(
+                    "SMA 50",
+                    f"₹{latest_sma50:.2f}" if latest_sma50 is not None else "N/A"
+                )
+
+            col2.metric(
+                    "EMA 12",
+                    f"₹{latest_ema12:.2f}" if latest_ema12 is not None else "N/A"
+                )
+
+            col3.metric(
+                    "EMA 26",
+                    f"₹{latest_ema26:.2f}" if latest_ema26 is not None else "N/A"
+                )
+
+
+                # Row 4
+            col1, col2 = st.columns(2)
+
+            col1.metric(
+                    "Bollinger Upper",
+                    f"₹{latest_bb_upper:.2f}" if latest_bb_upper is not None else "N/A"
+                )
+
+            col2.metric(
+                    "Bollinger Lower",
+                    f"₹{latest_bb_lower:.2f}" if latest_bb_lower is not None else "N/A"
+                )
+
+            maximum_drawdown = calculate_maximum_drawdown(
+                historical_data
+            )
+
+            st.metric(
+                "Maximum Drawdown",
+                f"{maximum_drawdown}%"
+            )
+
             st.metric(
                 label="Maximum Drawdown",
                 value=f"{maximum_drawdown}%"
