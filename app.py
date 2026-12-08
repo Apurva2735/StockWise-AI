@@ -19,7 +19,9 @@ from analytics.calculations import (
     calculate_current_value,
     calculate_profit_loss,
     calculate_profit_loss_percentage,
-    calculate_daily_returns
+    calculate_daily_returns,
+    calculate_stock_volatility,
+    calculate_annualized_volatility
 )
 
 
@@ -382,6 +384,24 @@ if stocks:
             # Calculate Daily Returns
             historical_data = calculate_daily_returns(
                 historical_data
+            )
+
+            # Calculate Stock Volatility
+            volatility = calculate_stock_volatility(historical_data)
+
+            st.metric(
+                "Daily Volatility",
+                f"{volatility}%"
+            )
+
+            # Calculate Annualized Volatility
+            annualized_volatility = calculate_annualized_volatility(
+                historical_data
+            )
+
+            st.metric(
+                label="Annualized Volatility",
+                value=f"{annualized_volatility}%"
             )
 
             # Display Historical Data

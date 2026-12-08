@@ -1,4 +1,4 @@
-
+import math
 
 def calculate_stock_investment(stock):
 
@@ -92,3 +92,35 @@ def calculate_daily_returns(historical_data):
     )
 
     return historical_data
+
+def calculate_stock_volatility(historical_data):
+    if historical_data.empty:
+        raise ValueError("Historical data is empty")
+
+    daily_returns = historical_data["Close"].pct_change().dropna()
+
+    if len(daily_returns) < 2:
+        raise ValueError("Not enough data to calculate volatility")
+
+    volatility = daily_returns.std() * 100
+
+    return round(float(volatility), 2)
+
+def calculate_annualized_volatility(historical_data):
+    if historical_data.empty:
+        raise ValueError("Historical data is empty")
+
+    daily_returns = (
+        historical_data["Close"].pct_change().dropna()
+    )
+
+    if len(daily_returns) < 2:
+        raise ValueError("Not enough data to calculate volatility")
+
+    daily_volatility = daily_returns.std()
+
+    annualized_volatility = (
+        daily_volatility * math.sqrt(252) * 100
+    )
+
+    return round(float(annualized_volatility), 2)
