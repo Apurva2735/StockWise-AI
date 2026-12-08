@@ -1,0 +1,79 @@
+
+
+def calculate_stock_investment(stock):
+
+    investment = (
+        stock["quantity"] * stock["purchase_price"]
+    )
+
+    return investment
+
+
+def calculate_total_investment(stocks):
+
+    total = 0
+
+    for stock in stocks:
+        investment = calculate_stock_investment(stock)
+        total += investment
+
+    return total
+
+
+def calculate_total_stocks(stocks):
+
+    return len(stocks)
+
+
+def calculate_total_quantity(stocks):
+
+    total_quantity = 0
+
+    for stock in stocks:
+        total_quantity += stock["quantity"]
+
+    return total_quantity
+
+
+
+def calculate_stock_allocation(stock, total_investment):
+
+    if total_investment <= 0:
+        return 0
+
+    stock_investment = calculate_stock_investment(stock)
+
+    allocation = (stock_investment / total_investment) * 100
+
+    return round(allocation, 2)
+
+
+def calculate_average_purchase_price(stock):
+
+    quantity = stock["quantity"]
+    purchase_price = stock["purchase_price"]
+
+    if quantity <= 0:
+        return 0
+
+    total_investment = quantity * purchase_price
+
+    average_price = total_investment / quantity
+
+    return round(average_price, 2)
+
+def calculate_current_value(quantity, current_price):
+
+    return round(quantity * current_price, 2)
+
+def calculate_profit_loss(current_value, investment):
+
+    return round(current_value - investment, 2)
+
+def calculate_profit_loss_percentage(profit_loss, investment):
+
+    if investment <= 0:
+        return 0
+
+    return round((profit_loss / investment) * 100, 2)
+

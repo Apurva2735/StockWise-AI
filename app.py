@@ -1,5 +1,6 @@
 
 import streamlit as st
+import pandas as pd
 
 from modules.stock_manager import (
     add_stock,
@@ -8,12 +9,31 @@ from modules.stock_manager import (
     update_stock,
     delete_stock
 )
+from analytics.calculations import (
+    calculate_stock_investment,
+    calculate_total_investment,
+    calculate_total_stocks,
+    calculate_total_quantity,
+    calculate_stock_allocation,
+    calculate_average_purchase_price,
+    calculate_current_value,
+    calculate_profit_loss,
+    calculate_profit_loss_percentage
+)
+
+from data_services.market_data import (
+    get_latest_stock_price,
+    get_historical_stock_data
+)
+
 
 st.set_page_config(
     page_title="StockWise AI",
     page_icon="📈",
     layout="wide"
 )
+
+
 
 st.title("📈 StockWise AI")
 st.subheader("Stock Portfolio Manager")
@@ -126,3 +146,248 @@ elif menu == "Delete Stock":
 
         except (ValueError, OSError) as error:
             st.error(str(error))
+
+
+# Portfolio Dashboard
+
+st.header("📊 Portfolio Overview")
+
+try:
+    stocks = get_all_stocks()
+
+    total_investment = calculate_total_investment(stocks)
+    total_stocks = calculate_total_stocks(stocks)
+    total_quantity = calculate_total_quantity(stocks)
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.metric(
+            "Total Investment",
+            f"₹{total_investment:,.2f}"
+        )
+
+    with col2:
+        st.metric(
+            "Total Companies",
+            total_stocks
+        )
+
+    with col3:
+        st.metric(
+            "Total Shares",
+            total_quantity
+        )
+
+except (ValueError, OSError, KeyError, TypeError) as error:
+    st.error(str(error))
+
+
+
+st.subheader("📋 Stock-wise Investment")
+
+if stocks:
+
+        investment_data = []
+
+        for stock in stocks:
+
+            investment = calculate_stock_investment(stock)
+
+            
+            investment_data.append({
+                "Symbol": stock["symbol"],
+                "Company": stock["company_name"],
+                "Quantity": stock["quantity"],
+                "Purchase Price": stock["purchase_price"],
+                "Investment": investment,
+                "Average Purchase Price": calculate_average_purchase_price(stock),
+                "Allocation (%)": calculate_stock_allocation(
+                    stock,
+                    total_investment
+                )
+            })
+        
+        if total_investment > 0 and investment_data:
+
+            df = pd.DataFrame(investment_data)
+
+            st.subheader("Portfolio Allocation Chart")
+
+            st.plotly_chart(
+                {
+                    "data": [{
+                        "type": "pie",
+                        "labels": df["Symbol"],
+                        "values": df["Allocation (%)"]
+                    }],
+                    "layout": {
+                        "showlegend": True
+                    }
+                },
+                use_container_width=True
+            )    
+
+        
+
+        st.dataframe(
+            investment_data,
+            use_container_width=True,
+            hide_index=True
+        )
+
+else:
+        st.info("No stocks available in your portfolio.")
+
+
+try:
+
+    result = get_latest_stock_price("RELIANCE")
+
+    print("Stock Symbol:", result["symbol"])
+    print("Latest Close:", result["price"])
+    print("Price Date:", result["date"])
+
+except Exception as error:
+
+    print("Error:", error)
+
+
+
+st.subheader("📈 Current Market Analysis")
+
+if st.button("🔄 Refresh Market Data"):
+
+    get_latest_stock_price.clear()
+
+    st.rerun()
+
+
+market_data = []
+market_errors = []
+
+for stock in stocks:
+
+    try:
+        market = get_latest_stock_price(stock["symbol"])
+
+        investment = calculate_stock_investment(stock)
+
+        current_value = calculate_current_value(
+            stock["quantity"],
+            market["price"]
+        )
+
+        profit_loss = calculate_profit_loss(
+            current_value,
+            investment
+        )
+
+        profit_loss_percentage = calculate_profit_loss_percentage(
+            profit_loss,
+            investment
+        )
+
+        market_data.append({
+            "Symbol": stock["symbol"],
+            "Latest Close": market["price"],
+            "Price Date": market["date"],
+            "Investment": investment,
+            "Current Value": current_value,
+            "Profit/Loss": profit_loss,
+            "P/L (%)": profit_loss_percentage
+        })
+
+    except (ValueError, KeyError, OSError, TypeError) as error:
+        market_errors.append(
+            f"{stock['symbol']}: {error}"
+        )
+
+
+if market_data:
+
+    st.dataframe(
+        market_data,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    # Calculate totals only for stocks with available market prices
+    total_investment = sum(
+        item["Investment"] for item in market_data
+    )
+
+    total_current_value = sum(
+        item["Current Value"] for item in market_data
+    )
+
+    total_profit_loss = total_current_value - total_investment
+
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric(
+        "Current Value",
+        f"₹{total_current_value:,.2f}"
+    )
+
+    col2.metric(
+        "Profit / Loss",
+        f"₹{total_profit_loss:,.2f}",
+        f"{total_profit_loss / total_investment * 100:.2f}%"
+        if total_investment > 0 else "0%"
+    )
+
+    col3.metric(
+        "Priced Stocks",
+        f"{len(market_data)} / {len(stocks)}"
+    )
+
+else:
+    st.warning("Market prices are currently unavailable.")
+
+if market_errors:
+
+    with st.expander("Market Data Errors"):
+        for error in market_errors:
+            st.warning(error)
+
+
+ 
+            
+st.subheader("📊 Historical Stock Data")
+
+stocks = get_all_stocks()
+
+if stocks:
+    selected_symbol = st.selectbox(
+        "Select Stock",
+        [stock["symbol"] for stock in stocks]
+    )
+
+    selected_period = st.selectbox(
+        "Select Period",
+        ["1mo", "3mo", "6mo", "1y", "5y"]
+    )
+
+    if st.button("Get Historical Data"):
+        try:
+            historical_data = get_historical_stock_data(
+                selected_symbol,
+                selected_period
+            )
+
+            st.dataframe(
+                historical_data,
+                use_container_width=True,
+                hide_index=True
+            )
+
+            st.line_chart(
+                historical_data.set_index("Date")["Close"]
+            )
+
+        except (ValueError, OSError) as error:
+            st.error(str(error))
+
+else:
+    st.info("Please add stocks to view historical data.")

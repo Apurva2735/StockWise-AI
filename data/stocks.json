@@ -10,5 +10,11 @@
         "company_name": "Infosys",
         "quantity": 8,
         "purchase_price": 1800
+    },
+    {
+        "symbol": "JIOFIN",
+        "company_name": "Jio Financial Services Ltd",
+        "quantity": 10,
+        "purchase_price": 215.0
     }
 ]
