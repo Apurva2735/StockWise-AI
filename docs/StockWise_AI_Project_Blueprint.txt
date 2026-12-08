@@ -1,0 +1,397 @@
+STOCKWISE AI AI-Powered Stock Market Research & Portfolio Assistant
+Project Blueprint, Feature List, Learning Roadmap and GitHub Plan
+Version: 1.0 Project owner: Apurva Patel Repository:
+https://github.com/Apurva2735/StockWise-AI
+
+============================================================ 1. PROJECT
+VISION ============================================================
+
+Build a practical web application that helps users research Indian
+stocks, track a personal watchlist and portfolio, explore historical
+market data, analyze financial news, and use AI to summarize company
+information and research documents.
+
+This is an educational and research-support application. It must not
+promise guaranteed returns or present experimental model predictions as
+reliable investment advice. Show data sources, timestamps, limitations,
+and risk disclaimers.
+
+Learning method: LEARN -> PRACTICE -> IMPLEMENT -> TEST -> DOCUMENT ->
+GIT COMMIT/PUSH
+
+The project will be developed gradually. Learn one topic at a time,
+complete a small coding exercise, implement the concept in StockWise AI,
+test it, and then move to the next topic.
+
+============================================================ 2. TARGET
+USERS AND CORE USE CASES
+============================================================
+
+A user should be able to: 1. Search for an Indian listed company by name
+or symbol. 2. View company and stock information. 3. View historical
+price and trading-volume data. 4. Create and manage a personal
+watchlist. 5. Record portfolio holdings and transactions. 6. Track
+invested amount, current value, and unrealized profit/loss when reliable
+price data is available. 7. Compare selected stocks using historical and
+fundamental metrics when available. 8. View charts and statistical
+analysis. 9. Explore financial news related to a company. 10. View
+experimental sentiment analysis of news. 11. Run educational
+machine-learning/deep-learning experiments on historical data. 12. Ask
+an AI research assistant questions about a company. 13. Upload or select
+research documents and ask questions about their contents. 14. Generate
+a structured company research summary with sources and caveats. 15.
+Export selected analysis or research results where practical.
+
+============================================================ 3.
+APPLICATION PAGES / FEATURES
+============================================================
+
+A. HOME / DASHBOARD - Market overview (only when a reliable data source
+is connected). - Search bar for company/symbol. - Watchlist snapshot. -
+Portfolio summary. - Recently viewed companies. - Data source and
+last-updated timestamp. - Clear loading, empty, and error states.
+
+B. STOCK SEARCH - Search by company name or ticker symbol. - Validate
+supported exchange/symbol. - Show company profile where data is
+available. - Show current/latest available price, price change, and
+volume. - Clearly label delayed, cached, or unavailable data. - Link to
+the data source when possible.
+
+C. STOCK DETAILS - Company overview. - Historical price data. - Open,
+high, low, close, adjusted close, and volume when supplied by the
+source. - Selected time ranges. - Returns and volatility metrics. -
+Moving averages and other educational indicators. - Source and
+last-updated timestamp.
+
+D. WATCHLIST - Add a stock. - View saved stocks. - Remove a stock. -
+Prevent duplicate entries. - Add notes or tags. - Persist the watchlist
+in a database.
+
+E. PORTFOLIO - Add a buy/sell transaction. - Store symbol, date,
+quantity, price, fees (optional), and transaction type. - Edit or delete
+a transaction. - Calculate holdings and average cost using a documented
+method. - Estimate current value and unrealized P/L only when a usable
+market price is available. - Show transaction history. - Explain that
+taxes, fees, corporate actions, and data limitations can affect
+calculations.
+
+F. STOCK ANALYTICS - Historical price line chart. - Volume chart. -
+Daily/weekly/monthly returns. - Moving averages. - Volatility and
+drawdown metrics. - Compare multiple stocks. - Correlation matrix and
+heatmap. - Download filtered data where appropriate.
+
+G. DATA SCIENCE / EDA - Inspect data types and missing values. - Clean
+and validate datasets. - Explore distributions and relationships. -
+Create useful features. - Record observations and limitations. - Avoid
+treating correlation as causation.
+
+H. MACHINE LEARNING LAB - Create time-aware training and test splits;
+avoid random shuffling for time-series evaluation. - Establish a simple
+baseline before advanced models. - Experiment with
+regression/classification where appropriate. - Evaluate with suitable
+metrics. - Compare actual and predicted values. - Document data leakage
+risks and model limitations. - Label all outputs as educational
+experiments, not dependable forecasts.
+
+I. FINANCIAL NEWS - Retrieve news from a permitted and reliable
+source/API. - Filter by company or ticker. - Show headline, publisher,
+publication date, and source link. - Avoid copying full copyrighted
+articles. - Handle duplicate, stale, or missing news.
+
+J. NLP / SENTIMENT ANALYSIS - Clean and preprocess text. - Tokenization
+and text normalization. - Explore Bag of Words and TF-IDF. - Classify
+sentiment as positive, negative, or neutral using an appropriate
+baseline/model. - Show confidence/limitations where supported. - Explain
+that news sentiment is not a direct buy/sell signal.
+
+K. DEEP LEARNING LAB - Learn neural-network fundamentals. - If
+appropriate, experiment with an LSTM or another time-series
+architecture. - Compare with simpler baselines. - Track
+training/validation results. - Do not assume deep learning is
+automatically better.
+
+L. AI RESEARCH ASSISTANT - Ask questions about a selected company. - Use
+an LLM through an API or a suitable local model. - Practice prompt
+engineering. - Provide context from approved stock data, news, and
+user-provided research documents. - Include source references for
+factual claims where available. - Clearly separate retrieved facts from
+AI-generated interpretation. - Do not fabricate financial figures or
+citations.
+
+M. DOCUMENT Q&A / RAG (IF INCLUDED IN COURSE AND FEASIBLE) -
+Upload/select supported research documents. - Extract and split text
+into chunks. - Generate embeddings. - Store/search embeddings in a
+vector store. - Retrieve relevant chunks for a question. - Generate an
+answer grounded in retrieved content. - Show document/source
+references. - Respect document privacy and API costs.
+
+N. AI RESEARCH REPORT - Company overview. - Business summary based on
+sources. - Key financial/market metrics when available. - Recent news
+summary. - Sentiment overview with caveats. - Risks and unanswered
+questions. - Bull/base/bear scenario discussion only when clearly framed
+as scenarios, not predictions. - Source list and report generation
+timestamp. - Export report if practical.
+
+O. SETTINGS / ABOUT - Data provider configuration. - API key
+configuration using secrets/environment variables. - Cache and refresh
+controls. - Disclaimer, privacy notes, app version, and project
+information.
+
+============================================================ 4. COURSE
+TOPICS MAPPED TO PROJECT WORK
+============================================================
+
+1.  PYTHON Learn: data types, collections, conditions, loops, functions,
+    lambda, map/filter, file handling, OS, modules/packages/imports,
+    exceptions, OOP if needed. Implement:
+
+-   Stock data structures.
+-   Search and validation functions.
+-   Watchlist and portfolio logic.
+-   JSON/CSV file exercises.
+-   Reusable modules and error handling.
+
+2.  NUMPY Learn: arrays, indexing, slicing, vectorized operations,
+    mathematical/statistical functions. Implement:
+
+-   Return calculations.
+-   Average and volatility calculations.
+-   Efficient numerical operations.
+
+3.  PANDAS Learn: Series, DataFrames, reading files, cleaning,
+    filtering, sorting, grouping, merging, date/time handling, missing
+    values. Implement:
+
+-   Historical stock-data processing.
+-   Returns and moving averages.
+-   Multi-stock comparisons.
+-   News/data preparation where appropriate.
+
+4.  MATPLOTLIB Learn: figures, axes, line/bar/scatter charts,
+    histograms, subplots, labels, legends. Implement:
+
+-   Price, volume, returns, and portfolio charts.
+
+5.  SEABORN Learn: distributions, categorical plots, regression plots,
+    heatmaps. Implement:
+
+-   Correlation heatmap.
+-   Distribution and relationship analysis.
+
+6.  STREAMLIT Learn: page configuration, text/input widgets, forms,
+    buttons, session state, tables, charts, sidebar, multipage apps,
+    caching. Implement:
+
+-   Dashboard and all user-facing pages.
+-   Forms for watchlist and portfolio.
+-   Interactive analytics and AI chat interface.
+
+7.  DATA SCIENCE Learn: data collection, data quality, EDA, statistics,
+    feature engineering, interpretation. Implement:
+
+-   Stock research notebook/module.
+-   Data quality checks and analysis.
+
+8.  MACHINE LEARNING Learn: supervised/unsupervised learning,
+    regression, classification, train/test split, baseline models,
+    evaluation, overfitting. Implement:
+
+-   Educational stock movement/return experiments.
+-   Compare models against simple baselines.
+
+9.  NLP Learn: text preprocessing, tokenization, stop words,
+    stemming/lemmatization, Bag of Words, TF-IDF, sentiment. Implement:
+
+-   Financial news processing and sentiment analysis.
+
+10. DEEP LEARNING Learn: tensors, neural networks, layers, activation,
+    loss, optimizers, epochs, validation, overfitting; RNN/LSTM if
+    included. Implement:
+
+-   Optional time-series experiment and model comparison.
+
+11. GENERATIVE AI Learn: LLM fundamentals, tokens/context, prompting,
+    API integration, embeddings, retrieval, RAG, evaluation and safety.
+    Implement:
+
+-   Company research assistant.
+-   Document Q&A.
+-   Research report generation.
+
+============================================================ 5.
+ADDITIONAL TECHNOLOGIES OUTSIDE THE COURSE
+============================================================
+
+-   Git and GitHub: version control, commits, branches, README, issues.
+-   Virtual environments and pip: isolated dependencies.
+-   APIs and HTTP/JSON: market/news data integration.
+-   SQLite initially; PostgreSQL may be considered later.
+-   SQL fundamentals.
+-   Environment variables and Streamlit secrets for API keys.
+-   Testing with pytest or Python unittest.
+-   Logging and debugging.
+-   Basic security and input validation.
+-   Deployment of the Streamlit app.
+-   Optional Docker and CI workflows later, only if useful.
+
+Do not commit API keys, passwords, personal data, virtual environments,
+or local secret files to GitHub.
+
+============================================================ 6.
+SUGGESTED PROJECT STRUCTURE
+============================================================
+
+StockWise-AI/ | |– app.py |– requirements.txt |– README.md |– .gitignore
+|– .env.example | |– data/ | |– sample/ | |– processed/ | |– modules/ |
+|– init.py | |– stock_manager.py | |– portfolio_manager.py | |–
+watchlist_manager.py | |– data_services/ | |– init.py | |–
+market_data.py | |– news_data.py | |– analytics/ | |– init.py | |–
+calculations.py | |– charts.py | |– eda.py | |– ml_models/ | |– init.py
+| |– baseline.py | |– evaluation.py | |– nlp/ | |– init.py | |–
+preprocessing.py | |– sentiment.py | |– deep_learning/ | |– init.py | |–
+experiments.py | |– ai_assistant/ | |– init.py | |– llm_client.py | |–
+prompts.py | |– retrieval.py | |– report_generator.py | |– database/ |
+|– init.py | |– db.py | |– repositories.py | |– pages/ | |–
+1_Stock_Search.py | |– 2_Watchlist.py | |– 3_Portfolio.py | |–
+4_Analytics.py | |– 5_News_Sentiment.py | |– 6_ML_Lab.py | |–
+7_AI_Research.py | |– tests/ | |– test_stock_manager.py | |–
+test_portfolio_manager.py | |– assets/
+
+This is a target structure, not a requirement to create every file
+immediately. Add folders only when their phase begins.
+
+============================================================ 7.
+END-TO-END DEVELOPMENT PHASES
+============================================================
+
+PHASE 0 - PROJECT SETUP - Create GitHub repository. - Create local
+project folder. - Initialize Git and connect remote. - Create virtual
+environment. - Install initial dependencies. - Create basic Streamlit
+app. - Create README and .gitignore. Deliverable: project runs locally
+and code is pushed to GitHub.
+
+PHASE 1 - PYTHON FOUNDATION - Learn one Python topic at a time. -
+Complete small exercises. - Build stock/watchlist/portfolio functions. -
+Start with JSON or in-memory sample data. Deliverable: working Python
+stock and portfolio logic.
+
+PHASE 2 - NUMPY - Learn arrays and calculations. - Implement return,
+average, and volatility calculations. Deliverable: numerical calculation
+module.
+
+PHASE 3 - PANDAS - Load sample/historical datasets. - Clean and
+transform data. - Calculate metrics and compare stocks. Deliverable:
+stock data processing module.
+
+PHASE 4 - VISUALIZATION - Build Matplotlib and Seaborn charts.
+Deliverable: charts for price, volume, returns, and correlations.
+
+PHASE 5 - STREAMLIT APPLICATION - Build navigation and pages. - Add
+forms, tables, charts, session state, and caching. Deliverable:
+interactive web application using sample/reliable data.
+
+PHASE 6 - DATA SCIENCE / EDA - Perform exploratory analysis and feature
+engineering. Deliverable: documented stock research analysis.
+
+PHASE 7 - MACHINE LEARNING - Create baseline and time-aware
+evaluation. - Experiment with suitable models. Deliverable: educational
+ML lab with evaluation.
+
+PHASE 8 - NLP / NEWS SENTIMENT - Integrate news source. - Process news
+text and analyze sentiment. Deliverable: news and sentiment page.
+
+PHASE 9 - DEEP LEARNING - Learn neural networks. - Run optional
+time-series experiments. Deliverable: documented DL experiment and
+comparison.
+
+PHASE 10 - GENERATIVE AI - Integrate LLM. - Add prompt engineering and
+grounded company Q&A. - Add document retrieval/RAG if feasible. -
+Generate research summaries/reports. Deliverable: AI research assistant.
+
+PHASE 11 - DATABASE, TESTING AND HARDENING - Move persistent data to
+SQLite. - Validate inputs. - Add tests and logging. - Handle API
+failures, missing data, and secrets safely. Deliverable: reliable
+application foundation.
+
+PHASE 12 - DEPLOYMENT AND PORTFOLIO - Prepare README, screenshots, setup
+instructions, and disclaimer. - Deploy using a suitable hosting
+option. - Verify secrets and data-provider terms. - Tag a release on
+GitHub. Deliverable: shareable portfolio project.
+
+============================================================ 8. GIT AND
+GITHUB WORKFLOW
+============================================================
+
+After each meaningful completed task:
+
+1.  Check changed files: git status
+
+2.  Review changes: git diff
+
+3.  Stage changes: git add .
+
+4.  Commit with a clear message: git commit -m “Describe the completed
+    task”
+
+5.  Push: git push
+
+Suggested commit examples: - “Set up StockWise AI project” - “Add Python
+stock manager” - “Implement watchlist CRUD” - “Add NumPy return
+calculations” - “Process historical data with Pandas” - “Add stock
+analytics charts” - “Build Streamlit dashboard” - “Add news sentiment
+analysis” - “Integrate AI research assistant”
+
+Never commit secrets or real personal financial information.
+
+============================================================ 9.
+DEVELOPMENT RULES
+============================================================
+
+-   Work one topic and one task at a time.
+-   Explain concepts in Gujarati when requested.
+-   Give practical explanations and coding tasks, not output-prediction
+    quizzes.
+-   Let the learner write code and explain their logic.
+-   Review the submitted code before moving to the next task.
+-   Do not jump ahead until the current task works.
+-   Connect each learned topic to the StockWise AI project.
+-   Use sample data first; integrate live APIs only when the relevant
+    topic is ready.
+-   Keep code modular and readable.
+-   Add tests as project complexity grows.
+-   Push meaningful milestones to GitHub.
+-   Keep a progress log in README or a separate progress file.
+
+============================================================ 10. CURRENT
+PROJECT STATUS
+============================================================
+
+Completed: - Git and GitHub account/repository ready. - GitHub
+repository created: https://github.com/Apurva2735/StockWise-AI - Local
+Git repository initialized. - Remote origin configured. - Python virtual
+environment created and activated. - Initial libraries installed from
+requirements.txt. - Initial project folders created. - Basic Streamlit
+app created and run successfully. - Initial code pushed to GitHub.
+
+Next learning milestone: - Begin Python Foundation revision/practical
+learning for this project. - Build the first Stock Manager module. -
+Practice functions, dictionaries, lists, JSON/file handling, validation,
+and exceptions as needed. - Implement stock records and watchlist
+CRUD. - Test the module. - Commit and push the completed milestone.
+
+============================================================ 11.
+DEFINITION OF DONE
+============================================================
+
+The project is considered portfolio-ready when: - A user can open the
+deployed app. - Stock search and data pages show clear sources and
+timestamps. - Watchlist and portfolio data persist safely. - Analytics
+work on validated data. - ML/DL experiments include honest evaluation
+and limitations. - News sentiment shows source and date. - AI answers
+are grounded in available sources/documents and identify uncertainty. -
+Errors and missing data are handled gracefully. - Tests and setup
+instructions are available. - README explains features, architecture,
+setup, data providers, limitations, and disclaimer. - GitHub repository
+contains clean, understandable project history.
+
+END OF STOCKWISE AI PROJECT BLUEPRINT
