@@ -281,3 +281,35 @@ def calculate_macd(historical_data):
     )
 
     return historical_data
+
+def calculate_bollinger_bands(historical_data, period=20):
+    if historical_data.empty:
+        raise ValueError("Historical data is empty")
+
+    historical_data = historical_data.copy()
+
+    # Middle Band: 20-day SMA
+    historical_data["BB Middle"] = (
+        historical_data["Close"]
+        .rolling(window=period)
+        .mean()
+    )
+
+    # Standard Deviation
+    rolling_std = (
+        historical_data["Close"]
+        .rolling(window=period)
+        .std()
+    )
+
+    # Upper Band
+    historical_data["BB Upper"] = (
+        historical_data["BB Middle"] + (2 * rolling_std)
+    )
+
+    # Lower Band
+    historical_data["BB Lower"] = (
+        historical_data["BB Middle"] - (2 * rolling_std)
+    )
+
+    return historical_data

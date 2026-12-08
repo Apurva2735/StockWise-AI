@@ -26,7 +26,8 @@ from analytics.calculations import (
     calculate_moving_averages,
     calculate_exponential_moving_averages,
     calculate_rsi,
-    calculate_macd
+    calculate_macd,
+    calculate_bollinger_bands
 )
 
 
@@ -406,6 +407,11 @@ if stocks:
 
             historical_data = calculate_rsi(historical_data)
 
+            # Calculate Bollinger Bands
+            historical_data = calculate_bollinger_bands(
+                historical_data
+            )
+
             # Calculate Stock Volatility
             volatility = calculate_stock_volatility(historical_data)
 
@@ -519,7 +525,15 @@ if stocks:
                 "Latest Signal Line",
                 f"{latest_signal:.2f}"
             )
-            
+
+            st.subheader("Bollinger Bands Analysis")
+
+            bollinger_chart = historical_data.set_index("Date")[
+                ["Close", "BB Upper", "BB Middle", "BB Lower"]
+            ]
+
+            st.line_chart(bollinger_chart)
+
             # Daily Returns Chart
             st.subheader("Daily Returns (%)")
 
