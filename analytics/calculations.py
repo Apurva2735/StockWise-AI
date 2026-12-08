@@ -1,4 +1,5 @@
 import math
+import pandas as pd
 
 def calculate_stock_investment(stock):
 
@@ -311,5 +312,54 @@ def calculate_bollinger_bands(historical_data, period=20):
     historical_data["BB Lower"] = (
         historical_data["BB Middle"] - (2 * rolling_std)
     )
+
+    return historical_data
+
+def calculate_atr(historical_data, period=14):
+    if historical_data.empty:
+        raise ValueError("Historical data is empty")
+
+    if period <= 0:
+        raise ValueError("Period must be greater than zero")
+
+    required_columns = ["High", "Low", "Close"]
+
+    if not all(col in historical_data.columns for col in required_columns):
+        raise ValueError("Required price columns are missing")
+
+    historical_data = historical_data.copy()
+
+    previous_close = historical_data["Close"].shift(1)
+
+    # Calculate True Range
+    true_range = pd.concat(
+        [
+            historical_data["High"] - historical_data["Low"],
+            (historical_data["High"] - previous_close).abs(),
+            (historical_data["Low"] - previous_close).abs()
+        ],
+        axis=1
+    ).max(axis=1)
+
+    historical_data["True Range"] = true_range
+
+    # Calculate ATR using Wilder smoothing
+    atr_values = [float("nan")] * len(historical_data)
+
+    if len(historical_data) >= period:
+        initial_atr = true_range.iloc[:period].mean()
+        atr_values[period - 1] = initial_atr
+
+        previous_atr = initial_atr
+
+        for i in range(period, len(historical_data)):
+            current_atr = (
+                (previous_atr * (period - 1)) + true_range.iloc[i]
+            ) / period
+
+            atr_values[i] = current_atr
+            previous_atr = current_atr
+
+    historical_data["ATR"] = atr_values
 
     return historical_data

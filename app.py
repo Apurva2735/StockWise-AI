@@ -27,7 +27,8 @@ from analytics.calculations import (
     calculate_exponential_moving_averages,
     calculate_rsi,
     calculate_macd,
-    calculate_bollinger_bands
+    calculate_bollinger_bands,
+    calculate_atr
 )
 
 
@@ -412,6 +413,9 @@ if stocks:
                 historical_data
             )
 
+            # Calculate ATR
+            historical_data = calculate_atr(historical_data)
+
             # Calculate Stock Volatility
             volatility = calculate_stock_volatility(historical_data)
 
@@ -533,6 +537,19 @@ if stocks:
             ]
 
             st.line_chart(bollinger_chart)
+
+            st.subheader("Average True Range (ATR)")
+
+            latest_atr = historical_data["ATR"].dropna().iloc[-1]
+
+            st.metric(
+                label="Latest ATR (14)",
+                value=f"₹{latest_atr:.2f}"
+            )
+
+            st.line_chart(
+                historical_data.set_index("Date")["ATR"]
+            )
 
             # Daily Returns Chart
             st.subheader("Daily Returns (%)")
