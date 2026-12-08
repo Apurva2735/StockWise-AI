@@ -363,3 +363,72 @@ def calculate_atr(historical_data, period=14):
     historical_data["ATR"] = atr_values
 
     return historical_data
+
+def get_trend_interpretation(historical_data):
+
+    if historical_data.empty:
+        raise ValueError("Historical data is empty")
+
+    required_columns = [
+        "Close",
+        "SMA 20",
+        "SMA 50",
+        "RSI",
+        "MACD",
+        "Signal Line"
+    ]
+
+    for column in required_columns:
+        if column not in historical_data.columns:
+            raise ValueError(f"{column} is missing")
+
+    latest = historical_data.dropna(
+        subset=required_columns
+    )
+
+    if latest.empty:
+        raise ValueError("Not enough data for trend analysis")
+
+    latest = latest.iloc[-1]
+
+    close = latest["Close"]
+    sma20 = latest["SMA 20"]
+    sma50 = latest["SMA 50"]
+    rsi = latest["RSI"]
+    macd = latest["MACD"]
+    signal = latest["Signal Line"]
+
+    # Individual conditions
+    price_trend = close > sma20 > sma50
+    macd_trend = macd > signal
+    rsi_trend = rsi > 50
+
+    bullish_points = sum([
+        price_trend,
+        macd_trend,
+        rsi_trend
+    ])
+
+    bearish_points = sum([
+        close < sma20 < sma50,
+        macd < signal,
+        rsi < 50
+    ])
+
+    if bullish_points >= 2 and bullish_points > bearish_points:
+        overall_trend = "Bullish"
+
+    elif bearish_points >= 2 and bearish_points > bullish_points:
+        overall_trend = "Bearish"
+
+    else:
+        overall_trend = "Neutral"
+
+    return {
+        "trend": overall_trend,
+        "bullish_points": bullish_points,
+        "bearish_points": bearish_points,
+        "price_trend": "Bullish" if price_trend else "Not Bullish",
+        "macd_trend": "Bullish" if macd_trend else "Bearish",
+        "rsi_trend": "Positive" if rsi_trend else "Weak"
+    }

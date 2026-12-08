@@ -28,7 +28,8 @@ from analytics.calculations import (
     calculate_rsi,
     calculate_macd,
     calculate_bollinger_bands,
-    calculate_atr
+    calculate_atr,
+    get_trend_interpretation
 )
 
 
@@ -454,6 +455,56 @@ if stocks:
             historical_data = calculate_bollinger_bands(historical_data)
 
             historical_data = calculate_atr(historical_data)
+
+            # Technical Trend Interpretation
+
+            st.subheader("📈 Technical Trend Interpretation")
+
+            try:
+                trend_result = get_trend_interpretation(historical_data)
+
+                trend = trend_result["trend"]
+
+                if trend == "Bullish":
+                    st.success(f"Overall Trend: {trend}")
+
+                elif trend == "Bearish":
+                    st.error(f"Overall Trend: {trend}")
+
+                else:
+                    st.info(f"Overall Trend: {trend}")
+
+                col1, col2 = st.columns(2)
+
+                col1.metric(
+                    "Bullish Conditions",
+                    trend_result["bullish_points"]
+                )
+
+                col2.metric(
+                    "Bearish Conditions",
+                    trend_result["bearish_points"]
+                )
+
+                st.write("**Individual Indicator Conditions**")
+
+                st.write(
+                    "Price Trend:",
+                    trend_result["price_trend"]
+                )
+
+                st.write(
+                    "MACD Trend:",
+                    trend_result["macd_trend"]
+                )
+
+                st.write(
+                    "RSI Trend:",
+                    trend_result["rsi_trend"]
+                )
+
+            except ValueError as error:
+                st.warning(str(error))
 
             st.subheader("📊 Technical Indicators Summary")
 
