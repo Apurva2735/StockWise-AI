@@ -245,3 +245,39 @@ def calculate_rsi(historical_data, period=14):
     historical_data["RSI"] = rsi_values
 
     return historical_data
+
+def calculate_macd(historical_data):
+    if historical_data.empty:
+        raise ValueError("Historical data is empty")
+
+    historical_data = historical_data.copy()
+
+    # Calculate EMA 12
+    ema_12 = historical_data["Close"].ewm(
+        span=12,
+        adjust=False
+    ).mean()
+
+    # Calculate EMA 26
+    ema_26 = historical_data["Close"].ewm(
+        span=26,
+        adjust=False
+    ).mean()
+
+    # MACD Line
+    historical_data["MACD"] = ema_12 - ema_26
+
+    # Signal Line
+    historical_data["Signal Line"] = (
+        historical_data["MACD"]
+        .ewm(span=9, adjust=False)
+        .mean()
+    )
+
+    # MACD Histogram
+    historical_data["MACD Histogram"] = (
+        historical_data["MACD"]
+        - historical_data["Signal Line"]
+    )
+
+    return historical_data

@@ -25,7 +25,8 @@ from analytics.calculations import (
     calculate_maximum_drawdown,
     calculate_moving_averages,
     calculate_exponential_moving_averages,
-    calculate_rsi
+    calculate_rsi,
+    calculate_macd
 )
 
 
@@ -400,6 +401,9 @@ if stocks:
                 historical_data
             )
 
+            # Calculate MACD
+            historical_data = calculate_macd(historical_data)
+
             historical_data = calculate_rsi(historical_data)
 
             # Calculate Stock Volatility
@@ -486,6 +490,36 @@ if stocks:
             else:
                 st.success("RSI is in the neutral zone.")
 
+            st.subheader("MACD Analysis")
+
+            macd_chart = historical_data.set_index("Date")[
+                ["MACD", "Signal Line"]
+            ]
+
+            st.line_chart(macd_chart)
+
+            st.subheader("MACD Histogram")
+
+            st.bar_chart(
+                historical_data.set_index("Date")["MACD Histogram"]
+            )
+
+            latest_macd = historical_data["MACD"].iloc[-1]
+
+            latest_signal = historical_data["Signal Line"].iloc[-1]
+
+            col1, col2 = st.columns(2)
+
+            col1.metric(
+                "Latest MACD",
+                f"{latest_macd:.2f}"
+            )
+
+            col2.metric(
+                "Latest Signal Line",
+                f"{latest_signal:.2f}"
+            )
+            
             # Daily Returns Chart
             st.subheader("Daily Returns (%)")
 
